@@ -26,9 +26,9 @@ For Openstack: see [`agent.yml`](flocker/agent.yml) file.
 
 ### Installing Flocker client
 
-Install the flockerctl command at the control-service node. https://docs.clusterhq.com/en/latest/flocker-features/flockerctl.html
+Install the flockerctl command at the control-service node. 
 
-To run flockerctl, you need an APIUser certificate. How to create one is specified here:https://docs.clusterhq.com/en/latest/kubernetes-integration/generate-api-certificates.html. You also need to set 3 environment variables:
+To run flockerctl, you need an APIUser certificate.. You also need to set 3 environment variables:
 
 ```
 export FLOCKER_CERTS_PATH=/etc/flocker
