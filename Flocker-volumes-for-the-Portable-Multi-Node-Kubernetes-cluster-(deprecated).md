@@ -17,7 +17,7 @@ It is the idea that you generate node certificates for each node to which volume
 ### Integration with Flocker in OpenStack to manager Cinder volumes
 
 Flocker depends on an underlying dataset manager for attaching volumes.
-I've tested Flocker with the Cinder volume service in a private Openstack cloud.
+We have tested Flocker with the Cinder volume service in a private OpenStack cloud.
 
 The clue is that you specify the right configuration for this dataset manager in an `agent.yml` file in the /etc/flocker/ directory. 
 
