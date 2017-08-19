@@ -9,10 +9,12 @@ A working installation of Flocker on every Kubernetes node is required. The floc
 
 ## Installing Flocker
 
-See https://flocker.readthedocs.io/en/latest/kubernetes-integration/manual-install.html.
+https://github.com/ScatterHQ/flocker
+
+## Configuring Flocker
 
 There was some ambiguity in the Section [Configuring cluster authentication](https://flocker.readthedocs.io/en/latest/kubernetes-integration/configuring-authentication.html).
-It is the idea that you generate node certificates for each node to which volumes should be attached. You have to generate these node certificates from the node where the flockercli package is installed (typically the control service node of Flocker), and in the directory where the cluster.key key is stored. Then scp a pair of certificate and private key to each node under directory /etc/flocker and rename these files to node.crt and node.key. Also scp the cluster.crt file to each node under /etc/flocker.   
+The idea is that you generate a node certificate  and associated private key for each node to which volumes should be attached. You have to generate these node certificates from the node where the flockercli package is installed (typically the control service node of Flocker), and in the directory where the cluster.key file is stored. Then scp a pair of node certificate and private key to each node under directory /etc/flocker and rename these files to node.crt and node.key. Also scp the cluster.crt file to each node under /etc/flocker.   
 
 ### Integration with Flocker in OpenStack to manager Cinder volumes
 
