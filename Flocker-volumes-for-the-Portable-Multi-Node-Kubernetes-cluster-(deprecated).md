@@ -9,9 +9,9 @@ A working installation of Flocker on every Kubernetes node is required. The floc
 
 ## Installing Flocker
 
-See https://docs.clusterhq.com/en/latest/kubernetes-integration/manual-install.html.
+See https://flocker.readthedocs.io/en/latest/kubernetes-integration/manual-install.html.
 
-There was some ambiguity in the Section [Configuring cluster authentication](https://docs.clusterhq.com/en/latest/kubernetes-integration/configuring-authentication.html).
+There was some ambiguity in the Section [Configuring cluster authentication](https://flocker.readthedocs.io/en/latest/kubernetes-integration/configuring-authentication.html).
 It is the idea that you generate node certificates for each node to which volumes should be attached. You have to generate these node certificates from the node where the flockercli package is installed (typically the control service node of Flocker), and in the directory where the cluster.key key is stored. Then scp a pair of certificate and private key to each node under directory /etc/flocker and rename these files to node.crt and node.key. Also scp the cluster.crt file to each node under /etc/flocker.   
 
 ### Integration with Flocker in OpenStack to manager Cinder volumes
@@ -36,18 +36,8 @@ export FLOCKER_USER=kubernetes
 export FLOCKER_CONTROL_SERVICE=172.17.13.43
 ```
 
-#### Bug 
 
-There is a bug in version 1.13 of Flocker:
-
-See: https://github.com/ClusterHQ/flocker/issues/2841
-
-Quick fix: update file `cinder.py` in directory `/opt/flocker/lib/python2.7/site-packages/flocker/node/agents/` with new file in code repository [`flocker/cinder.py`](flocker/cinder.py).
-
-This bug has been resolved in version 1.14
-
-
-## Integrating Flocker and Kubernetes
+## Integrating Flocker and docker-multinode
 
 On every Kubernetes node where Flocker volumes will be attached, one or more environment variables and files must be created in order to mutually authenticate Kubernetes and Flocker against each other: Kubernetes as a user of the Flocker cluster and the Flocker cluster as a Flocker volume manager to Kubernetes. The environment variables can be set in the shell session where you will run the master or worker scripts of Kubernetes:
 
@@ -86,7 +76,5 @@ curl -XGET --cacert /etc/flocker/cluster.crt --cert /etc/flocker/kubernetes.crt 
 curl -XDELETE --cacert /etc/flocker/cluster.crt --cert /etc/flocker/kubernetes.crt --key /etc/flocker/kubernetes.key https://172.17.13.43:4523/v1/configuration/datasets/cb681701-01f6-4be0-9e08-ab12e694f915
 ```
 
-#### Possible TODO's:
-* Run Flocker using Docker as well.
 
 
